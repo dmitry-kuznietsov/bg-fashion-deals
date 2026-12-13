@@ -367,6 +367,10 @@ export default function App() {
         </section>
 
         <section className="brand-strip" aria-label="Featured brands">
+          <div className="brand-strip-intro">
+            <p className="section-kicker">{t.brandStrip}</p>
+            <span>{t.brandStripHint}</span>
+          </div>
           <div className="brand-marquee" aria-label="Choose a brand">
             <div className="brand-track">
               <div className="brand-set">
