@@ -692,3 +692,42 @@ body { color: #24211f; }
   .category-card:nth-child(2) .category-caption strong { font-size: 19px; }
   .category-card:nth-child(4) .category-caption { inset-inline-end: 44px; }
 }
+
+
+/* Keep search useful but visually secondary in the header */
+.header {
+  grid-template-columns: 220px minmax(220px, 355px) minmax(220px, 1fr);
+  gap: clamp(22px, 3vw, 42px);
+}
+.searchbox {
+  width: 100%;
+  height: 42px;
+  padding: 0 15px;
+  gap: 10px;
+  border: 1px solid #e9e6e2;
+  border-radius: 7px;
+  background: #fff;
+  color: #77716c;
+}
+.searchbox > svg { width: 18px; height: 18px; color: #817a74; }
+.searchbox input { font-size: 13px; }
+.searchbox input::placeholder { color: #a09a94; }
+.header-actions { justify-self: end; gap: 18px; }
+@media (max-width: 1100px) {
+  .header {
+    grid-template-columns: 175px minmax(190px, 310px) minmax(190px, 1fr);
+    gap: 18px;
+  }
+  .searchbox { height: 40px; }
+  .header-actions { gap: 12px; }
+}
+@media (max-width: 700px) {
+  .header { grid-template-columns: 1fr auto; gap: 12px; }
+  .searchbox {
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 8px;
+    background: #faf9f8;
+  }
+  .searchbox input { font-size: 13px; }
+}
