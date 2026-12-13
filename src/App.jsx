@@ -263,13 +263,14 @@ export default function App() {
         <label className="searchbox"><Icon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} /></label>
       </header>
 
-      <main className="container">
+      <main>
         <section className="hero hybrid-hero">
           <div className="hero-copy"><h1>{t.heroOne}<br /><em>{t.heroTwo}</em></h1><p>{t.heroText}</p>
             <div className="hero-actions"><button className="hero-cta" onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}>{t.explore}<Icon name="arrow" /></button><span className="hero-divider" /><span className="hero-up-to">{lang === 'bg' || lang === 'ru' ? 'до' : 'up to'} <strong>-70%</strong></span></div>
           </div><div className="hero-visual"><img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1600&auto=format&fit=crop&q=90'} alt="" /></div>
         </section>
 
+        <div className="container">
         <section className="categories-section reference-categories" aria-label={t.categories}>
           <div className="category-grid">
             {categoryItems.map((item) => (
@@ -293,8 +294,6 @@ export default function App() {
             </div>
           </div>
 
-          <p className="demo-notice"><span>{t.demo}</span>{t.demoNotice}</p>
-
           {visibleProducts.length ? (
             <div className="product-grid">
               {visibleProducts.map((product) => (
@@ -312,8 +311,8 @@ export default function App() {
                     <div className="price-line">
                       <strong>{product.price.toFixed(2).replace('.', ',')} €</strong>
                       <del>{product.oldPrice.toFixed(2).replace('.', ',')} €</del>
+                      <span className="product-store">{product.store}</span>
                     </div>
-                    <div className="product-foot"><span>{product.store}</span><span className="source-pending">{t.demo}</span></div>
                   </div>
                 </article>
               ))}
@@ -327,7 +326,7 @@ export default function App() {
             </div>
           )}
         </section>
-
+        </div>
       </main>
 
       <footer className="footer-wrap">
