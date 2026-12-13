@@ -372,14 +372,12 @@ export default function App() {
               <p className="section-kicker">DISCOVER YOUR STYLE</p>
               <h2>{t.categories}</h2>
             </div>
-            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}<Icon name="arrow" /></button>
+            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}</button>
           </div>
           <div className="category-grid">
-            {categoryItems.map((item, index) => (
+            {categoryItems.map((item) => (
               <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
                 <img src={item.image} alt="" loading="lazy" />
-                <span className="category-index">0{index + 1}</span>
-                <span className="category-arrow"><Icon name="arrow" /></span>
                 <span className="category-caption">
                   <small>{t.categoryNotes[item.id]}</small>
                   <strong>{categoryName(item.id)}</strong>
@@ -472,14 +470,15 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer container">
+      <footer className="footer-wrap">
+        <div className="footer container">
         <div className="footer-feature"><Icon name="truck" /><div><strong>{t.direct}</strong><span>{t.noCheckout}</span></div></div>
         <div className="footer-feature"><Icon name="refresh" /><div><strong>{t.curated}</strong><span>{t.featuredText}</span></div></div>
         <div className="footer-feature"><Icon name="shield" /><div><strong>{t.favorites}</strong><span>{t.profileText}</span></div></div>
         <div className="footer-social"><span>{t.follow}</span><div><a href="https://instagram.com" aria-label="Instagram">ig</a><a href="https://facebook.com" aria-label="Facebook">f</a><a href="https://tiktok.com" aria-label="TikTok">♪</a></div></div>
+        </div>
+        <div className="bottom-note container">DEALHUB. · Bulgaria · BG / EN / RU <span>Demo interface · live prices are not connected yet</span></div>
       </footer>
-
-      <div className="bottom-note">DEALHUB. · Bulgaria · BG / EN / RU <span>Demo interface · live prices are not connected yet</span></div>
 
       {modal && (
         <div className="modal-backdrop" role="presentation" onClick={() => setModal(false)}>
