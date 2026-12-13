@@ -256,43 +256,12 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <div className="topline">
-        <div className="container topline-inner">
-          <span>{t.topLeft}</span>
-          <span>{t.topRight}</span>
-        </div>
-      </div>
-
       <header className="header container">
-        <a className="logo" href="#" aria-label="DEALHUB home">DEAL<span>HUB.</span></a>
-        <label className="searchbox">
-          <Icon name="search" />
-          <input value={query} onChange={(event) => { setQuery(event.target.value); setShowFavourites(false); }} placeholder={t.search} />
-          {query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
-        </label>
-        <div className="header-actions">
-          <div className="languages" aria-label="Language">
-            {['bg', 'en', 'ru'].map((value) => (
-              <button key={value} className={lang === value ? 'language active' : 'language'} onClick={() => setLang(value)}>{value.toUpperCase()}</button>
-            ))}
-          </div>
-          <button className={showFavourites ? 'icon-button selected' : 'icon-button'} onClick={() => { setShowFavourites(!showFavourites); setCategory('all'); setBrand('all'); setOnly50(false); }} aria-label={t.favorites}>
-            <Icon name="heart" filled={showFavourites} />
-          </button>
-          <button className="icon-button" onClick={() => setModal(true)} aria-label={t.accountTitle}>
-            <Icon name="user" />
-          </button>
-        </div>
+        <a className="logo" href="#">DEAL<span>HUB.</span></a>
+        <nav className="main-nav"><button onClick={() => setCategoryFilter('clothing')}>{t.women}</button><button onClick={() => setCategoryFilter('clothing')}>{t.men}</button><button onClick={() => setCategoryFilter('shoes')}>{t.shoes}</button><button onClick={() => setCategoryFilter('all')}>{t.brands}</button><button className="sale-link" onClick={() => { setOnly50(true); setCategory('all'); setShowFavourites(false); }}>{t.sale}</button></nav>
+        <div className="header-actions"><div className="languages">{['bg','en','ru'].map((value) => <button key={value} className={lang === value ? 'language active' : 'language'} onClick={() => setLang(value)}>{value.toUpperCase()}</button>)}</div><button className="icon-button" onClick={() => setShowFavourites(!showFavourites)}><Icon name="heart" /></button><button className="icon-button" onClick={() => setModal(true)}><Icon name="user" /></button></div>
+        <label className="searchbox"><Icon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} /></label>
       </header>
-
-      <nav className="main-nav container">
-        <button onClick={() => setCategoryFilter('clothing')}>{t.women}</button>
-        <button onClick={() => setCategoryFilter('clothing')}>{t.men}</button>
-        <button onClick={() => setCategoryFilter('shoes')}>{t.shoes}</button>
-        <button onClick={() => setCategoryFilter('accessories')}>{t.accessories}</button>
-        <button onClick={() => { setCategory('all'); setBrand('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.brands}</button>
-        <button className="sale-link" onClick={() => { setOnly50(true); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.sale}</button>
-      </nav>
 
       <main className="container">
         <section className="hero hybrid-hero">
