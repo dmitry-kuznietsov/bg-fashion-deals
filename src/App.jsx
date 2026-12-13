@@ -92,6 +92,9 @@ const copy = {
     watches: 'ЧАСОВНИЦИ',
     discount50: '-50%+',
     viewAll: 'Виж всички',
+    brandStrip: 'МАРКИ, КОИТО ОБИЧАМЕ',
+    brandStripHint: 'Откривай предложения по любимите си марки',
+    categoryNotes: { shoes: 'ГРАДСКИ РИТЪМ', clothing: 'НОВ СЕЗОН', accessories: 'ДЕТАЙЛИТЕ ИМАТ ЗНАЧЕНИЕ', sport: 'В ДВИЖЕНИЕ', glasses: 'СЛЪНЧЕВО НАСТРОЕНИЕ', watches: 'ВРЕМЕ ЗА КЛАСИКА' },
     demo: 'ДЕМО',
     demoNotice: 'Демонстрационни оферти — цените и отстъпките са примерни, не са актуални предложения от магазини.',
     demoSource: 'Примерна оферта',
@@ -140,6 +143,9 @@ const copy = {
     watches: 'WATCHES',
     discount50: '-50%+',
     viewAll: 'View all',
+    brandStrip: 'BRANDS WE LOVE',
+    brandStripHint: 'Explore offers from the labels on your list',
+    categoryNotes: { shoes: 'CITY ESSENTIALS', clothing: 'NEW SEASON', accessories: 'THE FINISHING TOUCH', sport: 'ON THE MOVE', glasses: 'SUNNY STATE OF MIND', watches: 'TIMELESS PICKS' },
     demo: 'DEMO',
     demoNotice: 'Demo offers — prices and discounts are examples, not current store offers.',
     demoSource: 'Example offer',
@@ -188,6 +194,9 @@ const copy = {
     watches: 'ЧАСЫ',
     discount50: '-50%+',
     viewAll: 'Смотреть все',
+    brandStrip: 'БРЕНДЫ, КОТОРЫЕ МЫ ЛЮБИМ',
+    brandStripHint: 'Ищи предложения любимых марок',
+    categoryNotes: { shoes: 'ГОРОДСКОЙ РИТМ', clothing: 'НОВЫЙ СЕЗОН', accessories: 'ВАЖНЫЕ ДЕТАЛИ', sport: 'В ДВИЖЕНИИ', glasses: 'СОЛНЕЧНОЕ НАСТРОЕНИЕ', watches: 'ВНЕ ВРЕМЕНИ' },
     demo: 'ДЕМО',
     demoNotice: 'Демонстрационные предложения — цены и скидки примерные, это не актуальные предложения магазинов.',
     demoSource: 'Пример предложения',
@@ -289,7 +298,7 @@ export default function App() {
     setShowFavourites(false);
   };
 
-  const brandFilters = ['all', 'NIKE', 'ADIDAS', 'PUMA', "LEVI'S"];
+  const brandFilters = ['all', 'NIKE', 'ADIDAS', 'PUMA', "LEVI'S", 'GUESS', 'NEW BALANCE'];
   const categoryName = (id) => {
     const names = {
       shoes: t.shoes,
@@ -356,7 +365,7 @@ export default function App() {
           <div className="hero-visual" role="img" aria-label="Fashion editorial campaign">
             <img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop&q=88'} alt="" />
           </div>
-          <div className="hero-tag"><span>UP TO</span><strong>-70%</strong></div>
+          <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong></div>
         </section>
 
         <section className="categories-section">
@@ -368,10 +377,29 @@ export default function App() {
             <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}<Icon name="arrow" /></button>
           </div>
           <div className="category-grid">
-            {categoryItems.map((item) => (
+            {categoryItems.map((item, index) => (
               <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
                 <img src={item.image} alt="" loading="lazy" />
-                <span>{categoryName(item.id)}<b>↗</b></span>
+                <span className="category-index">0{index + 1}</span>
+                <span className="category-arrow"><Icon name="arrow" /></span>
+                <span className="category-caption">
+                  <small>{t.categoryNotes[item.id]}</small>
+                  <strong>{categoryName(item.id)}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="brand-strip" aria-label="Featured brands">
+          <div className="brand-strip-intro">
+            <p className="section-kicker">{t.brandStrip}</p>
+            <span>{t.brandStripHint}</span>
+          </div>
+          <div className="brand-wordmarks">
+            {['NIKE', 'adidas', 'PUMA', "LEVI'S", 'GUESS', 'new balance'].map((name) => (
+              <button key={name} onClick={() => { setBrand(name.toUpperCase()); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                {name}
               </button>
             ))}
           </div>
