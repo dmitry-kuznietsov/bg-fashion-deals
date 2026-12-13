@@ -265,16 +265,9 @@ export default function App() {
 
       <main className="container">
         <section className="hero hybrid-hero">
-          <div className="hero-copy">
-            <span className="hero-discount">{lang === 'ru' ? 'ДО' : lang === 'bg' ? 'ДО' : 'UP TO'} -70%</span>
-            <h1>{t.heroOne}<br /><em>{t.heroTwo}</em></h1>
-            <p>{t.heroText}</p>
-            <button className="hero-cta" onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}>{t.explore}<Icon name="arrow" /></button>
-          </div>
-          <div className="hero-visual" role="img" aria-label="Fashion editorial campaign">
-            <img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop&q=88'} alt="" />
-          </div>
-          <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong><small>{lang === 'ru' ? 'на избранные товары' : lang === 'bg' ? 'на избрани оферти' : 'selected deals'}</small></div>
+          <div className="hero-copy"><h1>{t.heroOne}<br /><em>{t.heroTwo}</em></h1><p>{t.heroText}</p>
+            <div className="hero-actions"><button className="hero-cta" onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}>{t.explore}<Icon name="arrow" /></button><span className="hero-divider" /><span className="hero-up-to">{lang === 'bg' || lang === 'ru' ? 'до' : 'up to'} <strong>-70%</strong></span></div>
+          </div><div className="hero-visual"><img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1600&auto=format&fit=crop&q=90'} alt="" /></div>
         </section>
 
         <section className="categories-section reference-categories">
