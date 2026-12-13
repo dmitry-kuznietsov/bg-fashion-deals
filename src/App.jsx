@@ -366,11 +366,6 @@ export default function App() {
                 <button key={id} onClick={() => setCategoryFilter(id)}>{categoryName(id)}</button>
               ))}
             </div>
-            <div className="hero-proof">
-              <span className="proof-mark"><Icon name="shield" /></span>
-              <span><strong>{lang === 'ru' ? 'Любимые бренды' : lang === 'bg' ? 'Любими марки' : 'Favourite brands'}</strong><small>{lang === 'ru' ? 'Предложения в одном месте' : lang === 'bg' ? 'Оферти на едно място' : 'Deals gathered in one place'}</small></span>
-              <b>DEALHUB.</b>
-            </div>
           </div>
           <div className="hero-visual" role="img" aria-label="Fashion editorial campaign">
             <img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop&q=88'} alt="" />
