@@ -346,24 +346,36 @@ export default function App() {
         <button onClick={() => setCategoryFilter('clothing')}>{t.men}</button>
         <button onClick={() => setCategoryFilter('shoes')}>{t.shoes}</button>
         <button onClick={() => setCategoryFilter('accessories')}>{t.accessories}</button>
-        <button onClick={() => { setCategory('all'); setBrand('all'); setShowFavourites(false); }}>{t.brands}</button>
-        <button className="sale-link" onClick={() => { setOnly50(true); setCategory('all'); setShowFavourites(false); }}>{t.sale}</button>
+        <button onClick={() => { setCategory('all'); setBrand('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.brands}</button>
+        <button className="sale-link" onClick={() => { setOnly50(true); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.sale}</button>
       </nav>
 
       <main className="container">
-        <section className="hero">
+        <section className="hero hybrid-hero">
           <div className="hero-copy">
             <span className="eyebrow">{t.eyebrow}</span>
             <h1>{t.heroOne}<br /><em>{t.heroTwo}</em></h1>
             <p>{t.heroText}</p>
-            <button className="primary-button" onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}>
-              {t.explore}<Icon name="arrow" />
-            </button>
+            <label className="hero-search">
+              <Icon name="search" />
+              <input value={query} onChange={(event) => { setQuery(event.target.value); setShowFavourites(false); }} placeholder={t.search} />
+              <button aria-label={t.explore} onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}><Icon name="arrow" /></button>
+            </label>
+            <div className="hero-quicklinks">
+              {['shoes', 'clothing', 'sport', 'accessories'].map((id) => (
+                <button key={id} onClick={() => setCategoryFilter(id)}>{categoryName(id)}</button>
+              ))}
+            </div>
+            <div className="hero-proof">
+              <span className="proof-mark"><Icon name="shield" /></span>
+              <span><strong>{lang === 'ru' ? 'Любимые бренды' : lang === 'bg' ? 'Любими марки' : 'Favourite brands'}</strong><small>{lang === 'ru' ? 'Предложения в одном месте' : lang === 'bg' ? 'Оферти на едно място' : 'Deals gathered in one place'}</small></span>
+              <b>DEALHUB.</b>
+            </div>
           </div>
           <div className="hero-visual" role="img" aria-label="Fashion editorial campaign">
             <img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop&q=88'} alt="" />
           </div>
-          <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong></div>
+          <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong><small>{lang === 'ru' ? 'на избранные товары' : lang === 'bg' ? 'на избрани оферти' : 'selected deals'}</small></div>
         </section>
 
         <section className="brand-strip" aria-label="Featured brands">
@@ -371,12 +383,9 @@ export default function App() {
             <div className="brand-track">
               <div className="brand-set">
                 {[
-                  { name: 'NIKE', slug: 'nike' },
-                  { name: 'adidas', slug: 'adidas' },
-                  { name: 'PUMA', slug: 'puma' },
-                  { name: "LEVI'S", slug: 'levis' },
-                  { name: 'GUESS', slug: 'guess' },
-                  { name: 'NEW BALANCE', slug: 'newbalance' },
+                  { name: 'NIKE', slug: 'nike' }, { name: 'adidas', slug: 'adidas' },
+                  { name: 'PUMA', slug: 'puma' }, { name: "LEVI'S", slug: 'levis' },
+                  { name: 'GUESS', slug: 'guess' }, { name: 'NEW BALANCE', slug: 'newbalance' },
                 ].map(({ name, slug }) => (
                   <button className="brand-logo-button" key={name} aria-label={name} onClick={() => { setBrand(name.toUpperCase()); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>
                     <img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt={name} loading="lazy" />
@@ -385,48 +394,20 @@ export default function App() {
               </div>
               <div className="brand-set" aria-hidden="true">
                 {[
-                  { name: 'NIKE', slug: 'nike' },
-                  { name: 'adidas', slug: 'adidas' },
-                  { name: 'PUMA', slug: 'puma' },
-                  { name: "LEVI'S", slug: 'levis' },
-                  { name: 'GUESS', slug: 'guess' },
-                  { name: 'NEW BALANCE', slug: 'newbalance' },
-                ].map(({ name, slug }) => (
-                  <span className="brand-logo-mark" key={name}>
-                    <img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt="" loading="lazy" />
-                  </span>
-                ))}
+                  { name: 'NIKE', slug: 'nike' }, { name: 'adidas', slug: 'adidas' },
+                  { name: 'PUMA', slug: 'puma' }, { name: "LEVI'S", slug: 'levis' },
+                  { name: 'GUESS', slug: 'guess' }, { name: 'NEW BALANCE', slug: 'newbalance' },
+                ].map(({ name, slug }) => <span className="brand-logo-mark" key={name}><img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt="" loading="lazy" /></span>)}
               </div>
             </div>
           </div>
         </section>
 
-        <section className="categories-section">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker">DISCOVER YOUR STYLE</p>
-              <h2>{t.categories}</h2>
-            </div>
-            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}</button>
-          </div>
-          <div className="category-grid">
-            {categoryItems.map((item) => (
-              <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
-                <img src={item.image} alt="" loading="lazy" />
-                <span className="category-caption">
-                  <small>{t.categoryNotes[item.id]}</small>
-                  <strong>{categoryName(item.id)}</strong>
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="offers-section" id="offers">
+        <section className="offers-section hybrid-offers" id="offers">
           <div className="offers-heading">
             <div>
               <p className="section-kicker">THE LATEST FINDS</p>
-              <h2>{showFavourites ? t.favorites : t.featured}</h2>
+              <h2>{showFavourites ? t.favorites : (lang === 'ru' ? 'Популярные предложения' : lang === 'bg' ? 'Популярни оферти' : 'Popular deals')}</h2>
               <p className="section-subtitle">{showFavourites ? t.favoritesOnly : t.featuredText}</p>
             </div>
             <div className="filter-row">
@@ -459,11 +440,9 @@ export default function App() {
                     <div className="price-line">
                       <strong>{product.price.toFixed(2).replace('.', ',')} €</strong>
                       <del>{product.oldPrice.toFixed(2).replace('.', ',')} €</del>
+                      <span className="price-discount">-{product.discount}%</span>
                     </div>
-                    <div className="product-foot">
-                      <span>{t.demoSource}</span>
-                      <span className="source-pending">{t.sourcePending}</span>
-                    </div>
+                    <div className="product-foot"><span>{t.demoSource}</span><span className="source-pending">{t.sourcePending}</span></div>
                   </div>
                 </article>
               ))}
@@ -476,6 +455,33 @@ export default function App() {
               <button className="secondary-button" onClick={resetFilters}>{t.reset}</button>
             </div>
           )}
+          <div className="offers-bottom"><button className="dark-button" onClick={resetFilters}>{t.viewAll}<Icon name="arrow" /></button></div>
+        </section>
+
+        <section className="editorial-promo">
+          <div className="editorial-image"><img src={ASSET + 'photo-1441986300917-64674bd600d8?w=1400&auto=format&fit=crop&q=88'} alt="" loading="lazy" /></div>
+          <div className="editorial-copy">
+            <p className="section-kicker">SMART FINDS · BETTER PRICES</p>
+            <h2>{lang === 'ru' ? 'Больше любимых брендов. Меньше лишних трат.' : lang === 'bg' ? 'Повече любими марки. По-малко разходи.' : 'More brands you love. Less to spend.'}</h2>
+            <p>{lang === 'ru' ? 'Сравнивай предложения, находи скидки и переходи прямо в магазин продавца.' : lang === 'bg' ? 'Сравнявай оферти, откривай намаления и продължи директно към магазина.' : 'Discover offers, compare prices and continue directly to the retailer.'}</p>
+            <div className="promo-stat"><strong>-50%</strong><span>{lang === 'ru' ? 'Фильтр больших скидок уже в каталоге' : lang === 'bg' ? 'Филтър за големи намаления в каталога' : 'Use the 50%+ discount filter in the catalogue'}</span></div>
+            <button className="dark-button" onClick={() => { setOnly50(true); setCategory('all'); setBrand('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{lang === 'ru' ? 'Смотреть скидки' : lang === 'bg' ? 'Виж офертите' : 'Explore deals'}<Icon name="arrow" /></button>
+          </div>
+        </section>
+
+        <section className="categories-section">
+          <div className="section-heading">
+            <div><p className="section-kicker">DISCOVER YOUR STYLE</p><h2>{t.categories}</h2></div>
+            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}</button>
+          </div>
+          <div className="category-grid">
+            {categoryItems.map((item) => (
+              <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
+                <img src={item.image} alt="" loading="lazy" />
+                <span className="category-caption"><small>{t.categoryNotes[item.id]}</small><strong>{categoryName(item.id)}</strong></span>
+              </button>
+            ))}
+          </div>
         </section>
 
         <section className="signup-banner">
@@ -485,20 +491,21 @@ export default function App() {
             <p>{t.profileText}</p>
           </div>
           <button className="dark-button" onClick={() => setModal(true)}>{t.createProfile}<Icon name="arrow" /></button>
-          <div className="signup-image" aria-hidden="true">
-            <img src={ASSET + 'photo-1606760227091-3dd870d97f1d?w=700&auto=format&fit=crop&q=85'} alt="" loading="lazy" />
-          </div>
+          <div className="signup-image" aria-hidden="true"><img src={ASSET + 'photo-1606760227091-3dd870d97f1d?w=700&auto=format&fit=crop&q=85'} alt="" loading="lazy" /></div>
         </section>
       </main>
 
       <footer className="footer-wrap">
         <div className="footer container">
-        <div className="footer-feature"><Icon name="truck" /><div><strong>{t.direct}</strong><span>{t.noCheckout}</span></div></div>
-        <div className="footer-feature"><Icon name="refresh" /><div><strong>{t.curated}</strong><span>{t.featuredText}</span></div></div>
-        <div className="footer-feature"><Icon name="shield" /><div><strong>{t.favorites}</strong><span>{t.profileText}</span></div></div>
-        <div className="footer-social"><span>{t.follow}</span><div><a href="https://instagram.com" aria-label="Instagram">ig</a><a href="https://facebook.com" aria-label="Facebook">f</a><a href="https://tiktok.com" aria-label="TikTok">♪</a></div></div>
+          <div className="footer-brand">
+            <a className="logo footer-logo" href="#">DEAL<span>HUB.</span></a>
+            <p>{lang === 'ru' ? 'Любимые бренды и выгодные предложения в одном месте.' : lang === 'bg' ? 'Любими марки и изгодни оферти на едно място.' : 'Favourite brands and better deals, gathered in one place.'}</p>
+          </div>
+          <div className="footer-column"><strong>{lang === 'ru' ? 'Каталог' : lang === 'bg' ? 'Каталог' : 'Explore'}</strong><button onClick={() => setCategoryFilter('shoes')}>{t.shoes}</button><button onClick={() => setCategoryFilter('clothing')}>{t.clothing}</button><button onClick={() => setCategoryFilter('accessories')}>{t.accessories}</button><button onClick={() => { setOnly50(true); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.discount50}</button></div>
+          <div className="footer-column"><strong>{lang === 'ru' ? 'DEALHUB' : 'DEALHUB'}</strong><button onClick={() => setModal(true)}>{t.accountTitle}</button><button onClick={() => { setShowFavourites(true); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.favorites}</button><span>BG / EN / RU</span></div>
+          <div className="footer-column footer-support"><strong>{lang === 'ru' ? 'Важно знать' : lang === 'bg' ? 'Важно' : 'Good to know'}</strong><span>{t.direct}</span><span>{t.noCheckout}</span><span>{lang === 'ru' ? 'Цены пока демонстрационные' : lang === 'bg' ? 'Цените са демонстрационни' : 'Demo prices for now'}</span></div>
         </div>
-        <div className="bottom-note container">DEALHUB. · Bulgaria · BG / EN / RU <span>Demo interface · live prices are not connected yet</span></div>
+        <div className="bottom-note container"><span>© 2026 DEALHUB. · Bulgaria</span><span>BG / EN / RU · Demo interface — live prices are not connected yet</span></div>
       </footer>
 
       {modal && (
