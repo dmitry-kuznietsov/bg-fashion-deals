@@ -166,7 +166,7 @@ const copy = {
 };
 
 const categoryItems = [
-  { id: 'shoes', image: ASSET + 'photo-1542291026-7eec264c27ff?w=1200&auto=format&fit=crop&q=88' },
+  { id: 'shoes', image: ASSET + 'photo-1552346154-21d32810aba3?w=1200&auto=format&fit=crop&q=88' },
   { id: 'clothing', image: ASSET + 'photo-1598033129183-c4f50c736f10?w=1200&auto=format&fit=crop&q=88' },
   { id: 'sport', image: ASSET + 'photo-1552674605-db6ffd4facb5?w=1000&auto=format&fit=crop&q=88' },
   { id: 'accessories', image: ASSET + 'photo-1584917865442-de89df76afd3?w=1000&auto=format&fit=crop&q=88' },
@@ -302,7 +302,6 @@ export default function App() {
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.brand + ' ' + product.name} loading="lazy" />
                     <span className="discount-label">-{product.discount}%</span>
-                    <span className="demo-label">{t.demo}</span>
                     <button className={favourites.includes(product.id) ? 'favourite-button saved' : 'favourite-button'} onClick={() => toggleFavourite(product.id)} aria-label={favourites.includes(product.id) ? t.removed : t.added}>
                       <Icon name="heart" filled={favourites.includes(product.id)} />
                     </button>
@@ -313,7 +312,6 @@ export default function App() {
                     <div className="price-line">
                       <strong>{product.price.toFixed(2).replace('.', ',')} €</strong>
                       <del>{product.oldPrice.toFixed(2).replace('.', ',')} €</del>
-                      <span className="price-discount">-{product.discount}%</span>
                     </div>
                     <div className="product-foot"><span>{product.store}</span><span className="source-pending">{t.demo}</span></div>
                   </div>
@@ -328,7 +326,6 @@ export default function App() {
               <button className="secondary-button" onClick={resetFilters}>{t.reset}</button>
             </div>
           )}
-          <div className="offers-bottom"><button className="dark-button" onClick={resetFilters}>{t.viewAll}<Icon name="arrow" /></button></div>
         </section>
 
       </main>
