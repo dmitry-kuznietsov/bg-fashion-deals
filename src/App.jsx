@@ -353,19 +353,10 @@ export default function App() {
       <main className="container">
         <section className="hero hybrid-hero">
           <div className="hero-copy">
-            <span className="eyebrow">{t.eyebrow}</span>
+            <span className="hero-discount">{lang === 'ru' ? 'ДО' : lang === 'bg' ? 'ДО' : 'UP TO'} -70%</span>
             <h1>{t.heroOne}<br /><em>{t.heroTwo}</em></h1>
             <p>{t.heroText}</p>
-            <label className="hero-search">
-              <Icon name="search" />
-              <input value={query} onChange={(event) => { setQuery(event.target.value); setShowFavourites(false); }} placeholder={t.search} />
-              <button aria-label={t.explore} onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}><Icon name="arrow" /></button>
-            </label>
-            <div className="hero-quicklinks">
-              {['shoes', 'clothing', 'sport', 'accessories'].map((id) => (
-                <button key={id} onClick={() => setCategoryFilter(id)}>{categoryName(id)}</button>
-              ))}
-            </div>
+            <button className="hero-cta" onClick={() => document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' })}>{t.explore}<Icon name="arrow" /></button>
           </div>
           <div className="hero-visual" role="img" aria-label="Fashion editorial campaign">
             <img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1500&auto=format&fit=crop&q=88'} alt="" />
@@ -373,28 +364,18 @@ export default function App() {
           <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong><small>{lang === 'ru' ? 'на избранные товары' : lang === 'bg' ? 'на избрани оферти' : 'selected deals'}</small></div>
         </section>
 
-        <section className="brand-strip" aria-label="Featured brands">
-          <div className="brand-marquee" aria-label="Choose a brand">
-            <div className="brand-track">
-              <div className="brand-set">
-                {[
-                  { name: 'NIKE', slug: 'nike' }, { name: 'adidas', slug: 'adidas' },
-                  { name: 'PUMA', slug: 'puma' }, { name: "LEVI'S", slug: 'levis' },
-                  { name: 'GUESS', slug: 'guess' }, { name: 'NEW BALANCE', slug: 'newbalance' },
-                ].map(({ name, slug }) => (
-                  <button className="brand-logo-button" key={name} aria-label={name} onClick={() => { setBrand(name.toUpperCase()); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>
-                    <img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt={name} loading="lazy" />
-                  </button>
-                ))}
-              </div>
-              <div className="brand-set" aria-hidden="true">
-                {[
-                  { name: 'NIKE', slug: 'nike' }, { name: 'adidas', slug: 'adidas' },
-                  { name: 'PUMA', slug: 'puma' }, { name: "LEVI'S", slug: 'levis' },
-                  { name: 'GUESS', slug: 'guess' }, { name: 'NEW BALANCE', slug: 'newbalance' },
-                ].map(({ name, slug }) => <span className="brand-logo-mark" key={name}><img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt="" loading="lazy" /></span>)}
-              </div>
-            </div>
+        <section className="categories-section reference-categories">
+          <div className="section-heading">
+            <h2>{t.categories}</h2>
+            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}<Icon name="arrow" /></button>
+          </div>
+          <div className="category-grid">
+            {categoryItems.map((item) => (
+              <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
+                <img src={item.image} alt="" loading="lazy" />
+                <span className="category-caption"><strong>{categoryName(item.id)}</strong></span>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -453,33 +434,7 @@ export default function App() {
           <div className="offers-bottom"><button className="dark-button" onClick={resetFilters}>{t.viewAll}<Icon name="arrow" /></button></div>
         </section>
 
-        <section className="editorial-promo">
-          <div className="editorial-image"><img src={ASSET + 'photo-1441986300917-64674bd600d8?w=1400&auto=format&fit=crop&q=88'} alt="" loading="lazy" /></div>
-          <div className="editorial-copy">
-            <p className="section-kicker">SMART FINDS · BETTER PRICES</p>
-            <h2>{lang === 'ru' ? 'Больше любимых брендов. Меньше лишних трат.' : lang === 'bg' ? 'Повече любими марки. По-малко разходи.' : 'More brands you love. Less to spend.'}</h2>
-            <p>{lang === 'ru' ? 'Сравнивай предложения, находи скидки и переходи прямо в магазин продавца.' : lang === 'bg' ? 'Сравнявай оферти, откривай намаления и продължи директно към магазина.' : 'Discover offers, compare prices and continue directly to the retailer.'}</p>
-            <div className="promo-stat"><strong>-50%</strong><span>{lang === 'ru' ? 'Фильтр больших скидок уже в каталоге' : lang === 'bg' ? 'Филтър за големи намаления в каталога' : 'Use the 50%+ discount filter in the catalogue'}</span></div>
-            <button className="dark-button" onClick={() => { setOnly50(true); setCategory('all'); setBrand('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>{lang === 'ru' ? 'Смотреть скидки' : lang === 'bg' ? 'Виж офертите' : 'Explore deals'}<Icon name="arrow" /></button>
-          </div>
-        </section>
-
-        <section className="categories-section">
-          <div className="section-heading">
-            <div><p className="section-kicker">DISCOVER YOUR STYLE</p><h2>{t.categories}</h2></div>
-            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}</button>
-          </div>
-          <div className="category-grid">
-            {categoryItems.map((item) => (
-              <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
-                <img src={item.image} alt="" loading="lazy" />
-                <span className="category-caption"><small>{t.categoryNotes[item.id]}</small><strong>{categoryName(item.id)}</strong></span>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="signup-banner">
+        <section className="signup-banner reference-signup">
           <div className="signup-copy">
             <p className="section-kicker">YOUR NEXT GREAT FIND</p>
             <h2>{t.profileTitle}</h2>
