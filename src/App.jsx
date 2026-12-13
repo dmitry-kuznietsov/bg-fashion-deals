@@ -331,15 +331,6 @@ export default function App() {
           <div className="offers-bottom"><button className="dark-button" onClick={resetFilters}>{t.viewAll}<Icon name="arrow" /></button></div>
         </section>
 
-        <section className="signup-banner reference-signup">
-          <div className="signup-copy">
-            <p className="section-kicker">YOUR NEXT GREAT FIND</p>
-            <h2>{t.profileTitle}</h2>
-            <p>{t.profileText}</p>
-          </div>
-          <button className="dark-button" onClick={() => setModal(true)}>{t.createProfile}<Icon name="arrow" /></button>
-          <div className="signup-image" aria-hidden="true"><img src={ASSET + 'photo-1606760227091-3dd870d97f1d?w=700&auto=format&fit=crop&q=85'} alt="" loading="lazy" /></div>
-        </section>
       </main>
 
       <footer className="footer-wrap">
