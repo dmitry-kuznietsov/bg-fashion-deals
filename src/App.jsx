@@ -222,12 +222,10 @@ const copy = {
 };
 
 const categoryItems = [
-  { id: 'shoes', image: ASSET + 'photo-1542291026-7eec264c27ff?w=700&auto=format&fit=crop&q=85' },
-  { id: 'clothing', image: ASSET + 'photo-1598033129183-c4f50c736f10?w=700&auto=format&fit=crop&q=85' },
-  { id: 'accessories', image: ASSET + 'photo-1584917865442-de89df76afd3?w=700&auto=format&fit=crop&q=85' },
-  { id: 'sport', image: ASSET + 'photo-1552674605-db6ffd4facb5?w=700&auto=format&fit=crop&q=85' },
-  { id: 'glasses', image: ASSET + 'photo-1511499767150-a48a237f0083?w=700&auto=format&fit=crop&q=85' },
-  { id: 'watches', image: ASSET + 'photo-1524805444758-089113d48a6d?w=700&auto=format&fit=crop&q=85' },
+  { id: 'shoes', image: ASSET + 'photo-1542291026-7eec264c27ff?w=1200&auto=format&fit=crop&q=88' },
+  { id: 'clothing', image: ASSET + 'photo-1598033129183-c4f50c736f10?w=1200&auto=format&fit=crop&q=88' },
+  { id: 'sport', image: ASSET + 'photo-1552674605-db6ffd4facb5?w=1000&auto=format&fit=crop&q=88' },
+  { id: 'accessories', image: ASSET + 'photo-1584917865442-de89df76afd3?w=1000&auto=format&fit=crop&q=88' },
 ];
 
 function Icon({ name, filled = false }) {
