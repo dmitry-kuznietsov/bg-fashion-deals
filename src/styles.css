@@ -1114,3 +1114,83 @@ body { color: #24211f; }
   }
 }
 
+
+
+/* Brand logo marquee — above Popular categories */
+.brand-strip {
+  margin-top: 48px;
+  margin-bottom: 58px;
+  grid-template-columns: minmax(210px, .7fr) minmax(0, 1.8fr);
+  gap: 30px;
+  padding: 28px 34px;
+}
+.brand-strip-intro .section-kicker { font-size: clamp(23px, 2vw, 30px); }
+.brand-marquee {
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.brand-track {
+  display: flex;
+  width: max-content;
+  animation: dealhub-brand-scroll 27s linear infinite;
+}
+.brand-strip:hover .brand-track,
+.brand-strip:focus-within .brand-track { animation-play-state: paused; }
+.brand-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+}
+.brand-logo-button, .brand-logo-mark {
+  display: flex;
+  flex: 0 0 128px;
+  align-items: center;
+  justify-content: center;
+  height: 82px;
+  padding: 17px 19px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 15px;
+  background: rgba(255,255,255,.075);
+}
+.brand-logo-button {
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.brand-logo-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.38);
+}
+.brand-logo-button img, .brand-logo-mark img {
+  display: block;
+  width: 100%;
+  max-width: 92px;
+  height: 43px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+@keyframes dealhub-brand-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 1100px) {
+  .brand-strip { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 700px) {
+  .brand-strip { margin-top: 34px; margin-bottom: 42px; padding: 23px 18px; }
+  .brand-set { gap: 12px; padding-right: 12px; }
+  .brand-logo-button, .brand-logo-mark {
+    flex-basis: 104px;
+    height: 68px;
+    padding: 13px 15px;
+    border-radius: 12px;
+  }
+  .brand-logo-button img, .brand-logo-mark img { height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-track { animation: none; }
+}

@@ -366,6 +366,45 @@ export default function App() {
           <div className="hero-tag"><span>{lang === "bg" ? "ДО" : lang === "ru" ? "ДО" : "UP TO"}</span><strong>-70%</strong></div>
         </section>
 
+        <section className="brand-strip" aria-label="Featured brands">
+          <div className="brand-strip-intro">
+            <p className="section-kicker">{t.brandStrip}</p>
+            <span>{t.brandStripHint}</span>
+          </div>
+          <div className="brand-marquee" aria-label="Choose a brand">
+            <div className="brand-track">
+              <div className="brand-set">
+                {[
+                  { name: 'NIKE', slug: 'nike' },
+                  { name: 'adidas', slug: 'adidas' },
+                  { name: 'PUMA', slug: 'puma' },
+                  { name: "LEVI'S", slug: 'levis' },
+                  { name: 'GUESS', slug: 'guess' },
+                  { name: 'NEW BALANCE', slug: 'newbalance' },
+                ].map(({ name, slug }) => (
+                  <button className="brand-logo-button" key={name} aria-label={name} onClick={() => { setBrand(name.toUpperCase()); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                    <img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt={name} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+              <div className="brand-set" aria-hidden="true">
+                {[
+                  { name: 'NIKE', slug: 'nike' },
+                  { name: 'adidas', slug: 'adidas' },
+                  { name: 'PUMA', slug: 'puma' },
+                  { name: "LEVI'S", slug: 'levis' },
+                  { name: 'GUESS', slug: 'guess' },
+                  { name: 'NEW BALANCE', slug: 'newbalance' },
+                ].map(({ name, slug }) => (
+                  <span className="brand-logo-mark" key={name}>
+                    <img src={'https://cdn.simpleicons.org/' + slug + '/FFFFFF'} alt="" loading="lazy" />
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="categories-section">
           <div className="section-heading">
             <div>
@@ -382,20 +421,6 @@ export default function App() {
                   <small>{t.categoryNotes[item.id]}</small>
                   <strong>{categoryName(item.id)}</strong>
                 </span>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="brand-strip" aria-label="Featured brands">
-          <div className="brand-strip-intro">
-            <p className="section-kicker">{t.brandStrip}</p>
-            <span>{t.brandStripHint}</span>
-          </div>
-          <div className="brand-wordmarks">
-            {['NIKE', 'adidas', 'PUMA', "LEVI'S", 'GUESS', 'new balance'].map((name) => (
-              <button key={name} onClick={() => { setBrand(name.toUpperCase()); setCategory('all'); setShowFavourites(false); document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' }); }}>
-                {name}
               </button>
             ))}
           </div>
