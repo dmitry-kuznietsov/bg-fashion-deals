@@ -465,3 +465,81 @@ body { color: #24211f; }
   .category-card .category-index { top: 9px; left: 9px; width: 26px; height: 26px; }
   .category-card .category-arrow { top: 8px; right: 8px; width: 30px; height: 30px; }
 }
+
+
+/* Readability pass: larger, clearer type across desktop and mobile */
+.topline { font-size: 13px; }
+.topline-inner { min-height: 38px; }
+.searchbox input { font-size: 15px; }
+.main-nav button { font-size: 13px; }
+.eyebrow, .section-kicker { font-size: 11px; letter-spacing: .14em; }
+.hero-copy > p { font-size: 17px; line-height: 1.65; }
+.primary-button, .dark-button, .secondary-button { font-size: 14px; }
+.section-heading h2, .offers-heading h2 { font-size: 34px; }
+.text-link { font-size: 14px; }
+.category-card .category-index { font-size: 11px; }
+.category-card .category-caption small { font-size: 10px; letter-spacing: .12em; }
+.category-card .category-caption strong { font-size: 17px; }
+.brand-strip-intro span { font-size: 13px; }
+.brand-strip-intro .section-kicker { font-size: 11px; }
+.brand-wordmarks button { font-size: clamp(15px, 1.45vw, 20px); }
+.brand-wordmarks button:nth-child(2) { font-size: clamp(19px, 1.9vw, 25px); }
+.section-subtitle { font-size: 15px; }
+.filter-chip { min-height: 40px; padding-inline: 18px; font-size: 13px; }
+.demo-notice { font-size: 13px; line-height: 1.6; }
+.demo-notice span { font-size: 11px; }
+.discount-label { font-size: 13px; }
+.demo-label { font-size: 10px; }
+.product-brand { font-size: 11px; }
+.product-info h3 { font-size: 16px; line-height: 1.4; }
+.price-line strong { font-size: 23px; }
+.price-line del { font-size: 13px; }
+.product-foot { font-size: 12px; }
+.signup-copy h2 { font-size: clamp(26px, 2.8vw, 36px); }
+.signup-copy > p:last-child { font-size: 15px; line-height: 1.7; }
+.footer-feature strong { font-size: 13px; }
+.footer-feature span, .footer-social > span { font-size: 12px; line-height: 1.55; }
+.bottom-note { font-size: 12px; }
+.account-modal > p:not(.section-kicker) { font-size: 15px; line-height: 1.75; }
+.account-modal h2 { font-size: 29px; }
+
+@media (max-width: 1100px) {
+  .main-nav button { font-size: 12px; }
+  .section-heading h2, .offers-heading h2 { font-size: 30px; }
+  .product-info h3 { font-size: 15px; }
+  .price-line strong { font-size: 21px; }
+  .product-foot { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .topline { font-size: 11px; }
+  .searchbox input { font-size: 14px; }
+  .main-nav button { font-size: 12px; }
+  .language { font-size: 12px; }
+  .hero .eyebrow { font-size: 10px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 55px); }
+  .hero-copy > p { font-size: 14px; line-height: 1.55; }
+  .primary-button, .dark-button, .secondary-button { font-size: 13px; }
+  .section-heading h2, .offers-heading h2 { font-size: 27px; }
+  .text-link { font-size: 12px; }
+  .category-card .category-caption small { font-size: 9px; letter-spacing: .1em; }
+  .category-card .category-caption strong { font-size: 15px; }
+  .brand-strip-intro span { font-size: 12px; }
+  .brand-wordmarks button { font-size: 13px; }
+  .brand-wordmarks button:nth-child(2) { font-size: 17px; }
+  .section-subtitle { font-size: 13px; line-height: 1.5; }
+  .filter-chip { min-height: 35px; padding-inline: 13px; font-size: 12px; }
+  .demo-notice { font-size: 12px; line-height: 1.55; }
+  .demo-notice span { font-size: 10px; }
+  .product-brand { font-size: 10px; }
+  .product-info h3 { min-height: 38px; font-size: 14px; line-height: 1.4; }
+  .price-line strong { font-size: 18px; }
+  .price-line del { font-size: 11px; }
+  .product-foot { font-size: 10px; }
+  .signup-copy h2 { font-size: 24px; }
+  .signup-copy > p:last-child { font-size: 12px; line-height: 1.6; }
+  .footer-feature strong { font-size: 11px; }
+  .footer-feature span, .footer-social > span { font-size: 10px; }
+  .bottom-note { font-size: 10px; line-height: 1.5; }
+  .account-modal h2 { font-size: 25px; }
+  .account-modal > p:not(.section-kicker) { font-size: 13px; }
+}
