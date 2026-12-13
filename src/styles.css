@@ -1194,3 +1194,53 @@ body { color: #24211f; }
 @media (prefers-reduced-motion: reduce) {
   .brand-track { animation: none; }
 }
+
+
+/* Minimal logo-only brand marquee */
+.brand-strip {
+  display: block;
+  margin: 48px 0 58px;
+  padding: 8px 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.brand-strip::before,
+.brand-strip::after { display: none !important; content: none !important; }
+.brand-marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.brand-track { animation: dealhub-brand-scroll 27s linear infinite; }
+.brand-set { gap: clamp(30px, 5vw, 72px); padding-right: clamp(30px, 5vw, 72px); }
+.brand-logo-button,
+.brand-logo-mark {
+  flex: 0 0 118px;
+  height: 66px;
+  padding: 8px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.brand-logo-button:hover {
+  transform: none;
+  border: 0 !important;
+  background: transparent !important;
+}
+.brand-logo-button img,
+.brand-logo-mark img {
+  max-width: 108px;
+  height: 46px;
+  filter: brightness(0) saturate(100%) invert(44%) sepia(13%) saturate(1054%) hue-rotate(323deg) brightness(94%) contrast(88%);
+  opacity: .9;
+}
+@media (max-width: 700px) {
+  .brand-strip { margin: 34px 0 42px; padding: 5px 0; }
+  .brand-set { gap: 20px; padding-right: 20px; }
+  .brand-logo-button, .brand-logo-mark { flex-basis: 92px; height: 58px; padding: 6px; }
+  .brand-logo-button img, .brand-logo-mark img { height: 36px; }
+}
