@@ -270,11 +270,7 @@ export default function App() {
           </div><div className="hero-visual"><img src={ASSET + 'photo-1539109136881-3be0616acf4b?w=1600&auto=format&fit=crop&q=90'} alt="" /></div>
         </section>
 
-        <section className="categories-section reference-categories">
-          <div className="section-heading">
-            <h2>{t.categories}</h2>
-            <button className="text-link" onClick={() => setCategoryFilter('all')}>{t.allCategories}<Icon name="arrow" /></button>
-          </div>
+        <section className="categories-section reference-categories" aria-label={t.categories}>
           <div className="category-grid">
             {categoryItems.map((item) => (
               <button key={item.id} className={category === item.id ? 'category-card active' : 'category-card'} onClick={() => setCategoryFilter(item.id)}>
@@ -287,18 +283,13 @@ export default function App() {
 
         <section className="offers-section hybrid-offers" id="offers">
           <div className="offers-heading">
-            <div>
-              <p className="section-kicker">THE LATEST FINDS</p>
-              <h2>{showFavourites ? t.favorites : (lang === 'ru' ? 'Популярные предложения' : lang === 'bg' ? 'Популярни оферти' : 'Popular deals')}</h2>
-              <p className="section-subtitle">{showFavourites ? t.favoritesOnly : t.featuredText}</p>
-            </div>
-            <div className="filter-row">
-              {brandFilters.map((item) => (
-                <button key={item} className={brand === item ? 'filter-chip active' : 'filter-chip'} onClick={() => { setBrand(item); setCategory('all'); setShowFavourites(false); }}>
-                  {item === 'all' ? t.all : item}
-                </button>
-              ))}
-              <button className={only50 ? 'filter-chip discount-chip active' : 'filter-chip discount-chip'} onClick={() => setOnly50(!only50)}>{t.discount50}</button>
+            <div className="offers-title"><h2>{showFavourites ? t.favorites : (lang === 'bg' ? 'Подбрани оферти' : lang === 'ru' ? 'Подобранные предложения' : 'Selected offers')}</h2></div>
+            <div className="offers-controls">
+              <div className="filter-row">
+                {["all", "shoes", "clothing", "NIKE", "ADIDAS"].map((item) => <button key={item} className="filter-chip" onClick={() => { setShowFavourites(false); setOnly50(false); if (item === "all") { setCategory("all"); setBrand("all"); } else if (item === "shoes" || item === "clothing") { setCategory(item); setBrand("all"); } else { setBrand(item); setCategory("all"); } }}>{item === "all" ? t.all : item === "shoes" ? t.shoes : item === "clothing" ? t.clothing : item}</button>)}
+                <button className="filter-chip" onClick={() => { setOnly50(!only50); setCategory("all"); setBrand("all"); }}>{t.discount50}</button>
+              </div>
+              <button className="text-link" onClick={resetFilters}>{t.viewAll}<Icon name="arrow" /></button>
             </div>
           </div>
 
@@ -324,7 +315,7 @@ export default function App() {
                       <del>{product.oldPrice.toFixed(2).replace('.', ',')} €</del>
                       <span className="price-discount">-{product.discount}%</span>
                     </div>
-                    <div className="product-foot"><span>{t.demoSource}</span><span className="source-pending">{t.sourcePending}</span></div>
+                    <div className="product-foot"><span>{product.store}</span><span className="source-pending">{t.demo}</span></div>
                   </div>
                 </article>
               ))}
