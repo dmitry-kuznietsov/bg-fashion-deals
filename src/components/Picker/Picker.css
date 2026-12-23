@@ -1,0 +1,35 @@
+.picker, .picker-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left }
+.picker span, .picker-list span { overflow-wrap: anywhere }
+.picker, .picker-list li { -webkit-tap-highlight-color: transparent }
+.picker:active { background: var(--tile) }
+.picker svg, .picker-list svg { width: 17px; height: 17px; stroke-width: 2 }
+.picker svg { transition: transform .18s ease; color: #525254 }
+.picker[aria-expanded=true] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) }
+.picker[aria-expanded=true] svg { transform: rotate(180deg); color: var(--ink) }
+.picker-list {
+  z-index: 20; list-style: none; margin: 0; padding: 5px; background: white; color: var(--ink);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  max-width: calc(100vw - 20px); max-height: min(var(--list-height, 276px), 41dvh, var(--room, 100dvh));
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px #12151b1c, 0 2px 6px #12151b0a;
+  font: 440 15px/1.35 'Inter Variable', Arial, sans-serif;
+}
+.picker-list li { padding: 9px 10px; min-height: 40px; border-radius: 7px; cursor: pointer }
+.picker-list li[aria-selected=true] { font-weight: 650 }
+.picker-list li[data-active=true] { background: var(--tile) }
+
+@media (hover: hover) {
+  .picker:hover { border-color: currentColor }
+}
+
+@media (max-width: 710px) {
+  .picker-list li { min-height: 44px }
+}
+
+@media (max-width: 480px) {
+  .picker-list li { font-size: 14px; padding-inline: 7px; gap: 5px }
+  .picker-list svg { width: 15px; height: 15px }
+}
+
+@media (max-width: 370px) {
+  .picker-list li { font-size: 13px; padding-inline: 5px }
+}

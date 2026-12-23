@@ -1,0 +1,26 @@
+.history { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 15px }
+.history h2 { font: 710 25px/1.15 var(--display); letter-spacing: -.035em; margin-bottom: 18px }
+.summary, .readout, .labels { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.summary { font-weight: 540 }
+.summary strong { font: 730 21px/1.15 var(--display); white-space: nowrap }
+.readout { margin: 15px 0 0; color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums }
+.readout strong { color: var(--ink); white-space: nowrap }
+.plot { position: relative; height: 110px; margin: 10px 0 6px; cursor: crosshair; touch-action: pan-y }
+.plot:focus-visible { outline: 2px solid #4693df; outline-offset: 7px; border-radius: 5px }
+.inset { position: absolute; inset: 0 7px; pointer-events: none }
+.plot svg { width: 100%; height: 100%; overflow: visible; fill: none }
+.plot path { vector-effect: non-scaling-stroke }
+.grid { stroke: var(--line); stroke-width: 1px; stroke-dasharray: 4 5 }
+.guide { stroke: #1717184a; stroke-width: 1px }
+.line { stroke: var(--ink); stroke-width: 2.4px; stroke-linejoin: round; stroke-linecap: round }
+.dot { height: 13px; width: 13px; background: #ed1827; border-radius: 50%; border: 2px solid white; position: absolute; transform: translate(-50%, -50%); pointer-events: none }
+.labels, .note { color: var(--sub); font-size: 13px }
+.first { display: flex; align-items: center; gap: 10px; padding: 14px; margin-top: 15px; border-radius: 9px; background: var(--tile); font-size: 14px }
+.first::before { content: ''; width: 9px; height: 9px; flex: none; border-radius: 50%; background: #ed1827 }
+.note { margin-top: 16px; text-wrap: pretty; line-height: 1.5 }
+@media (max-width: 940px) {
+  .history { margin-top: 24px; padding-top: 22px; font-size: 14px }
+  .history h2 { font-size: 23px; margin-bottom: 15px }
+  .summary strong { font-size: 19px }
+  .plot { height: 90px }
+}

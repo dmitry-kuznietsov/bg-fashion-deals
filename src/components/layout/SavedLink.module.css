@@ -1,0 +1,22 @@
+.counter { position: relative; display: inline-flex }
+.badge {
+  display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding-inline: 5px;
+  border-radius: 20px; color: white; background: var(--red);
+  font: 700 11px/1 'Inter Variable', Arial, sans-serif; letter-spacing: 0;
+  font-variant-numeric: tabular-nums; text-decoration: none;
+}
+.counter .badge {
+  position: absolute; top: -11px; right: 0; translate: 50% 0; pointer-events: none;
+  animation: count-in .24s cubic-bezier(.2,.8,.25,1);
+}
+.link:not(:has(svg)) .badge { margin-left: 9px; vertical-align: 1px }
+.counter:has(.badge) + .title { margin-left: 10px }
+.badge:empty { display: none }
+@keyframes count-in { from { opacity: .4; transform: scale(.8) } }
+
+@media (max-width: 1350px) {
+  .title { display: none }
+}
+@media (max-width: 710px) {
+  .counter .badge { min-width: 17px; height: 17px; padding-inline: 4px; font-size: 10px; top: -9px }
+}

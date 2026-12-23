@@ -1,0 +1,52 @@
+dialog:has(> :global(.dialog-content) > .grid) { width: min(764px, 100% - 32px); border-radius: 20px }
+dialog:has(> :global(.dialog-content) > .grid)::backdrop { backdrop-filter: blur(5px); background: #10131d66 }
+dialog:has(> :global(.dialog-content) > .grid) :global(.icon) { background: var(--tile); border-radius: 50%; margin-right: 0 }
+.title { display: inline-flex; gap: 9px; align-items: center }
+.count {
+  padding: 4px 8px; border-radius: 30px; background: var(--tile); color: var(--sub);
+  font: 650 13px/1 'Inter Variable', Arial, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+button .count { background: white; font-size: 12px }
+:global(.dialog-content):has(> .grid), :global(.browse-dialog) > div:has(> .grid) { container-type: inline-size }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.tile {
+  background: #c6ccff;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-radius: 13px;
+  padding: 8px 8px 14px;
+  overflow-wrap: anywhere;
+}
+.tile:nth-child(6n+2) { background: #ffe599 }
+.tile:nth-child(6n+3) { background: #b6edd5 }
+.tile:nth-child(6n+4) { background: #ffdae7 }
+.tile:nth-child(6n+5) { background: #ffb59b }
+.tile:nth-child(6n) { background: #b8e3ff }
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  font-size: clamp(20px, 3.8cqi, 25px);
+}
+.discount {
+  justify-self: center; background: #ffffffc9; border-radius: 50px; padding: 4px 9px;
+  font: 650 12px var(--display); white-space: nowrap;
+  transition: background-color .24s ease, color .24s ease;
+}
+
+@media (hover: hover) {
+  .tile:hover .discount { background: var(--ink); color: white }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .art > * { transition: transform .24s ease }
+  .tile:hover .art > * { transform: scale(1.07) }
+}
+@container (max-width: 610px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px }
+  .art { min-height: 80px; font-size: clamp(19px, 6cqi, 28px) }
+}
+@container (max-width: 360px) {
+  .tile { padding: 5px 4px 10px; border-radius: 10px }
+  .discount { padding: 3px 8px; font-size: 11px }
+  .art { min-height: 65px; font-size: 6.3cqi }
+}

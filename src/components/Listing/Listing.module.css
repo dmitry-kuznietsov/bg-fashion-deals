@@ -1,0 +1,56 @@
+.catalog { padding-block: 54px 105px; min-height: 65vh }
+.catalog h1 { font: 700 clamp(32px, 3.18vw, 54px)/1.14 var(--headline); letter-spacing: -.028em; text-wrap: balance }
+.catalog .count { color: var(--sub); white-space: nowrap }
+.hint { margin-top: 12px; color: var(--sub); text-wrap: pretty }
+.tools {
+  position: sticky; top: var(--header-height); z-index: 3;
+  display: flex; justify-content: space-between; gap: 12px;
+  margin: 20px calc(-1 * var(--gutter)); padding: 10px var(--gutter);
+  background: white; box-shadow: 0 1px 0 #14141510;
+}
+.filter, .sort { display: flex; align-items: center; min-width: 180px; border: 1px solid #cfcfcf; min-height: 46px; border-radius: 40px; font: 700 15px var(--display) }
+.filter { justify-content: center; gap: 10px; padding-inline: 16px; -webkit-tap-highlight-color: transparent }
+.filter svg { width: 18px }
+.sort { padding: 10px 16px 10px 22px }
+.chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: -8px 0 26px; font-size: 14px }
+.chips a:not(:global(.under)) { padding: 7px 13px; background: var(--tile); border-radius: 19px; display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere }
+.chips :global(.under) { padding: 6px 10px }
+.chips svg { width: 15px; height: 15px }
+
+.fields { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px auto 32px }
+.field { display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-width: 0; font-weight: 600; font-size: 14px }
+:where(.field) :global(.picker) {
+  width: 100%; min-height: 46px; padding: 10px 13px 10px 14px; margin-top: 7px;
+  border: 1px solid #d4d4d4; border-radius: 9px; font-size: 15px; font-weight: 450;
+}
+.filter:active { background: var(--tile) }
+
+@media (hover: hover) {
+  .filter:hover { border-color: currentColor }
+}
+
+@media (max-width: 710px) {
+  .catalog { padding-block: 33px 56px }
+  .catalog .count { font-size: 13px }
+  .hint { font-size: 14px }
+  .tools { margin-block: 14px 17px; padding-block: 8px; gap: 10px }
+  .tools > button { min-height: 43px; font-size: 14px; min-width: 0; flex: 1 }
+  .tools .filter { padding: 0 7px; gap: 6px }
+  .tools .sort { flex: 1.18; padding: 8px 11px 8px 15px; gap: 6px; font-size: 13px; line-height: 1.2 }
+  .fields { gap: 14px 10px }
+  :where(.field) :global(.picker) { font-size: 14px; padding-inline: 10px; gap: 5px }
+}
+
+@media (max-width: 480px) {
+  .catalog .count span { display: none }
+  .catalog h1 { font-size: clamp(24px, 7.3vw, 33px) }
+}
+
+@media (max-width: 370px) {
+  .fields { gap: 14px 8px; margin-bottom: 24px }
+  .filterDialog:has(.fields) { padding-inline: 14px }
+  :where(.field) :global(.picker) { padding-inline: 8px; font-size: 13px; gap: 3px }
+  .filter svg { display: none }
+}
+
+.more { display: grid; justify-items: center; gap: 12px; margin-top: 40px; font-size: 13px; color: var(--sub) }

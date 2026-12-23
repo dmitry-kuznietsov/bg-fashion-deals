@@ -1,0 +1,41 @@
+{
+  "name": "bg-fashion-deals",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "check": "npm test && npm run build",
+    "dev:db": "node db/local.js serve",
+    "db:seed": "node db/local.js seed",
+    "db:import": "node db/local.js import",
+    "db:status": "node db/local.js status",
+    "catalog:refresh": "node scripts/refresh.js",
+    "portable": "vite build --mode portable && node tools/portable.mjs"
+  },
+  "dependencies": {
+    "@floating-ui/react-dom": "^2.1.10",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^1.95.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.5"
+  },
+  "overrides": {
+    "rollup": "4.34.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "csv-parse": "^7.0.3",
+    "node-html-parser": "^9.0.22",
+    "proper-lockfile": "^4.1.2",
+    "robots-parser": "^3.1.2",
+    "sharp": "0.34.5"
+  }
+}

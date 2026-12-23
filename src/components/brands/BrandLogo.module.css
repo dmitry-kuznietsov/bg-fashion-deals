@@ -1,0 +1,14 @@
+.mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 800 1em/1 var(--display); letter-spacing: -.05em; white-space: nowrap;
+}
+.mark > svg { flex: none; width: 1.08em; height: 1em; margin-right: .18em; fill: currentColor }
+.mark[data-brand="DP Line 01"] { font: italic 850 .91em/1 'Inter Variable', sans-serif; letter-spacing: -.078em }
+.mark[data-brand="DP Line 02"] { font: 500 1em/1 Georgia, serif; letter-spacing: -.055em }
+.mark[data-brand="ORVIK"] { font: 840 .84em/1 var(--headline); letter-spacing: -.035em }
+.mark[data-brand="TESSEN"] { font: 620 .76em/1 'Inter Variable', sans-serif; letter-spacing: .14em; padding-left: .14em }
+.mark[data-brand="Nuvéra"] { font: italic 500 1.17em/1 Georgia, serif; letter-spacing: -.045em }
+.mark[data-brand="KIVO"] { font: 900 .96em/1 var(--headline); letter-spacing: -.075em }
+.mark[data-brand="Arvo Studio"] { flex-direction: column; font-size: 1.22em; letter-spacing: -.082em; line-height: .96 }
+.mark small { font-size: .29em; letter-spacing: .37em; text-transform: uppercase; margin: .36em 0 0 .4em }
+.mark[data-brand="MORAE"] { font: 500 .9em/1 Georgia, serif; letter-spacing: .045em }

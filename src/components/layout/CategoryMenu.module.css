@@ -1,0 +1,77 @@
+.desktop { position: relative; display: flex; gap: calc(var(--nav-gap) - 5px) }
+.trigger[data-section="clothing"] { margin-left: calc(6px + var(--nav-gap)) }
+.trigger[data-section="clothing"]::before {
+  content: ''; position: absolute; right: calc(100% + var(--nav-gap)); width: 1px; height: 16px;
+  background: var(--ink); opacity: .24; pointer-events: none;
+}
+:global(.overlay) .trigger[data-section="clothing"]::before { background: white; opacity: .55 }
+.trigger a, .trigger button { display: flex; align-items: center; min-height: 46px; text-underline-offset: 6px }
+/* Balance the visible label and chevron, including the SVG's empty edges. */
+.trigger a { padding: 0 0 1px 4px }
+.trigger button {
+  position: relative; justify-content: flex-end; width: 20px; padding-right: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.trigger button::after { content: ''; position: absolute; inset: 0 -4px 0 0 }
+.trigger svg { width: 15px; height: 15px; stroke-width: 2; transition: transform .3s var(--nav-ease) }
+.trigger button[aria-expanded=true] svg { transform: rotate(180deg) }
+.trigger > :first-child { position: relative }
+.trigger > :first-child::after {
+  content: ''; position: absolute; inset: auto 0 8px 4px; height: 2px; background: currentColor;
+  transform-origin: left; transform: scaleX(0); transition: transform .24s ease;
+}
+.trigger[data-active=true]:not(:has([aria-expanded=true])) > :first-child::after { transform: scaleX(1) }
+
+.panel {
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px);
+  transition: opacity .22s ease, transform .3s var(--nav-ease), visibility 0s .3s;
+}
+.panel[data-open=true] { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition-delay: 0s; transition-duration: .28s, .34s, 0s }
+.desktop .panel { position: absolute; z-index: 1; top: 100%; left: -20px; padding-top: 8px }
+.frame { position: relative; height: var(--menu-height); transition: height .34s var(--nav-ease); overflow: clip }
+.desktop .frame {
+  background: white; border-radius: 16px;
+  box-shadow: 0 10px 38px #191a2126, 0 0 0 1px #17191c0d;
+}
+/* Keep the outgoing section beneath the new one until the transition ends. */
+.content[data-leaving] { position: absolute; inset: 0 auto auto 0; pointer-events: none; opacity: 0; animation: hide .2s ease-out }
+.content[data-entering] { position: relative; z-index: 1; animation: reveal .26s var(--nav-ease) }
+@keyframes reveal { from { opacity: 0 } }
+@keyframes hide { from { opacity: 1 } }
+.content {
+  background: white; color: var(--ink); text-align: left;
+  display: grid; grid-template-columns: 196px 1.06fr 1fr; gap: 20px 28px;
+  font: 510 15px/1.35 var(--display); letter-spacing: -.014em;
+}
+.desktop .content {
+  width: 684px; padding: 18px 26px 18px 18px; border-radius: 16px; max-height: calc(100dvh - 130px);
+  overflow: auto; overscroll-behavior: contain;
+}
+.feature { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px }
+.desktop .feature {
+  grid-row: 1 / span 2; border-radius: 10px; overflow: hidden; min-height: 222px;
+  color: white; background: #393939; padding: 17px;
+}
+.feature img, .feature::before { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover }
+.desktop .feature::before { content: ''; z-index: 1; background: linear-gradient(transparent 35%, #000a) }
+.feature strong, .feature span { z-index: 1 }
+.feature strong { font: 700 23px/1.2 var(--display); letter-spacing: -.04em }
+.feature span {
+  align-self: flex-start; font-size: 14px; text-underline-offset: 3px; text-decoration: underline;
+  border-radius: 20px; transition: background-color var(--nav-fade), color var(--nav-fade), box-shadow var(--nav-fade);
+}
+.desktop .section:is([data-group="clothing"], [data-group="women"], [data-group="men"]) { grid-row: 1 / span 2 }
+.heading, .link {
+  display: flex; align-items: center; margin-inline: -9px; padding: 0 9px 1px; border-radius: 8px;
+  transition: background-color var(--nav-fade), color var(--nav-fade);
+}
+.heading { font: 740 18px var(--display); letter-spacing: -.032em; min-height: 36px; margin-bottom: 9px; position: relative }
+.heading::after { content: ''; position: absolute; inset: auto 9px -4px; height: 1px; background: var(--line) }
+.link { justify-content: space-between; gap: 6px; min-height: 32px }
+.link span { font-size: 12px; opacity: .72; transition: opacity var(--nav-fade); font-variant-numeric: tabular-nums }
+:is(.heading, .link):focus-visible { color: white; background: var(--ink) }
+@media (hover: hover) {
+  .heading:hover, .link:hover { color: white; background: var(--ink) }
+  .feature:hover span { text-decoration: none; background: white; color: var(--ink); box-shadow: 0 0 0 6px white }
+}
+.link:is(:hover, :focus-visible) span { opacity: 1 }

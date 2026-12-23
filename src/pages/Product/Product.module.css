@@ -1,0 +1,93 @@
+.crumbs { display: flex; overflow-wrap: anywhere; flex-wrap: wrap; padding: 34px 0; color: var(--sub); font-size: 15px }
+.crumbs a::after { content: '/'; margin: 0 13px; color: #b6b6b6 }
+.crumbs span { color: var(--ink) }
+.product { display: grid; grid-template-columns: 56.25% 1fr; gap: 4.9%; align-items: start; padding-bottom: 55px; border-bottom: 1px solid var(--line) }
+.gallery { min-width: 0; position: sticky; top: calc(var(--header-height) + 12px) }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--round); background: var(--tile); scroll-behavior: smooth }
+.slides::-webkit-scrollbar { display: none }
+.slides > :global(.photo-unavailable), .slides > img { flex: none; width: 100%; aspect-ratio: 760/512; object-fit: contain; scroll-snap-align: start }
+.slides > :global(.photo-unavailable):only-child, .slides > img:only-child { aspect-ratio: 1.15; max-height: 76vh }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 15px }
+.thumbs button { border-radius: 7px; overflow: hidden }
+.thumbs img, .thumbs :global(.photo-unavailable) { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--tile) }
+.thumbs :global(.photo-unavailable) span { display: none }
+.thumbs button[aria-pressed=true] { outline: 2px solid; outline-offset: -2px }
+.info { padding: 6px 4.5% 0 0; min-width: 0 }
+
+.info h1 { text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(34px, 3.55vw, 57px); letter-spacing: -.043em }
+.info :global(.save) svg { width: 29px; height: 29px }
+.subtitle { margin-top: 9px; font-size: clamp(16px, 1.4vw, 22px); color: var(--sub) }
+.subtitle span:not(.sku) { display: none }
+.info :global(.prices) { align-items: center; margin-top: clamp(26px, 2.7vw, 46px); gap: 8px 18px }
+.info :global(.prices) strong { font: 700 clamp(32px, 2.72vw, 44px)/1.22 var(--display); letter-spacing: -.047em }
+.info :global(.prices) del { font-size: 23px }
+.saving { color: var(--sub); margin-top: 10px; font-size: 17px }
+.variants { margin: 24px 0; padding: 25px 0 0; border-top: 1px solid var(--line); font-size: 17px }
+.colour { display: flex; align-items: center; gap: 11px; margin-bottom: clamp(18px, 1.9vw, 26px) }
+.colour span { height: 20px; width: 20px; margin-left: 10px; border: 1px solid #0001; border-radius: 50% }
+.variants :global(.row) span { font-size: 15px; color: var(--sub) }
+.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 9px; margin-top: 19px }
+.sizes button { position: relative; font-size: 16px; height: 51px; border: 1px solid #d6d6d6; border-radius: 7px }
+.sizes button:only-child { grid-column: 1 / -1 }
+.sizes button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink) }
+.sizes button:disabled { color: #999; background: linear-gradient(to top left, transparent calc(50% - .6px), #ccc 50%, transparent calc(50% + .6px)) center / 85% 85% no-repeat }
+.related { padding-block: 60px 100px }
+.related h2 { font-size: 32px; margin-bottom: 30px }
+
+@media (hover: hover) {
+  .sizes button:enabled:hover { border-color: currentColor }
+}
+
+@media (max-width: 1150px) {
+  .product { grid-template-columns: 52% 1fr; gap: 4% }
+  .info { padding: 0 }
+  .info :global(.prices) { gap: 10px }
+  .variants { margin: 22px 0; padding: 22px 0 0 }
+  .sizes { gap: 7px; grid-template-columns: repeat(auto-fit, minmax(49px, 1fr)) }
+}
+
+@media (max-width: 940px) {
+  .product { grid-template-columns: 49% 1fr }
+  .info h1 { font-size: 31px }
+  .info :global(.prices) del { font-size: 19px }
+  .variants :global(.row) span { font-size: 13px }
+  .thumbs { gap: 8px; margin-top: 9px }
+  .sizes { grid-template-columns: repeat(auto-fit, minmax(45px, 1fr)); gap: 6px }
+  .sizes button { font-size: 14px; height: 44px }
+}
+
+@media (max-width: 710px) {
+  .crumbs { padding: 14px 0 15px; font-size: 13px }
+  .crumbs > :first-child, .crumbs > span { display: none }
+  .crumbs a:nth-last-child(2)::after { display: none }
+  .crumbs a::after { margin: 0 8px }
+  .product { display: block; padding-bottom: 38px }
+  .gallery { position: static }
+  .slides > :global(.photo-unavailable):only-child, .slides > img:only-child { aspect-ratio: 1.12 }
+  .thumbs { display: flex; justify-content: center; gap: 0; margin: 0 }
+  .thumbs button { width: 26px; height: 36px; display: grid; place-items: center }
+  .thumbs button[aria-pressed=true] { outline: none }
+  .thumbs button:focus-visible { outline: 2px solid #4693df }
+  .thumbs img, .thumbs :global(.photo-unavailable) { display: none }
+  .thumbs button::before { content: ''; width: 7px; height: 7px; background: #d6d6d6; border-radius: 50% }
+  .thumbs button[aria-pressed=true]::before { background: var(--ink) }
+  .gallery:not(:has(.thumbs)) { margin-bottom: 18px }
+  .info h1 { font-size: 30px }
+  .info :global(.save) svg { width: 25px; height: 25px }
+  .subtitle { margin-top: 1px; font-size: 15px }
+  .subtitle span:not(.sku) { display: inline }
+  .info :global(.prices) { margin-top: 21px; gap: 12px }
+  .info :global(.prices) strong { font-size: 31px }
+  .info :global(.prices) del { font-size: 18px }
+  .saving { font-size: 14px; margin-top: 5px }
+  .variants { padding: 21px 0 0; font-size: 16px }
+  .variants :global(.row) span, .colour { display: none }
+  .sizes { margin-top: 15px }
+  .sizes button { height: 42px }
+  .related { padding-block: 36px 55px }
+  .related h2 { font-size: clamp(23px, 6.5vw, 29px) }
+}
+
+@media (max-width: 370px) {
+  .sizes { grid-template-columns: repeat(auto-fit, minmax(43px, 1fr)); gap: 5px }
+}

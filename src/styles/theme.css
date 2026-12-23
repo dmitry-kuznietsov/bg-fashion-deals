@@ -1,0 +1,25 @@
+:root {
+  --ink: #141415;
+  --sub: #5f6062;
+  --line: #e3e3e3;
+  --tile: #f3f3f3;
+  --red: #cd2735;
+  --display: 'Onest Variable', Arial, sans-serif;
+  --headline: 'Montserrat Variable', var(--display);
+  --gutter: clamp(24px, 3.06vw, 56px);
+  --round: 10px;
+  --max: 1512px;
+  color: var(--ink);
+  font: 16px/1.45 'Inter Variable', Arial, sans-serif;
+  letter-spacing: -.022em;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 710px) {
+  :root { --gutter: 16px; --round: 6px }
+}
+
+@media (max-width: 370px) {
+  :root { --gutter: 12px }
+}

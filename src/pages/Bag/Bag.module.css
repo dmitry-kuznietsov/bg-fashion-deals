@@ -1,0 +1,127 @@
+.page { max-width: 1264px; padding: clamp(32px, 5vw, 72px) 0 clamp(58px, 8vw, 120px); min-height: 65vh }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 35%);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.page h1 { margin-bottom: 32px; text-wrap: balance }
+.page h1 span { color: var(--sub); font-size: .55em; font-weight: 500; vertical-align: super }
+.page :global(.under), .receipt :global(.under) { font-weight: 550; font-size: 14px }
+.items, .preview { margin: 0; padding: 0; list-style: none }
+.items { border-top: 1px solid var(--line); margin-bottom: 22px }
+.item {
+  display: grid;
+  grid-template-columns: 19% minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: 12px clamp(16px, 2vw, 32px);
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.photo { grid-row: 1 / -1; display: block; border-radius: var(--round); overflow: hidden; background: var(--tile) }
+.photo img { width: 100%; aspect-ratio: 4/5; object-fit: contain }
+.name { font: 680 clamp(17px, 1.5vw, 23px)/1.2 var(--display); letter-spacing: -.025em; overflow-wrap: anywhere }
+.variant { color: var(--sub); font-size: 14px; margin-top: 6px }
+.price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.price strong { display: block; font: 700 clamp(18px, 1.5vw, 23px)/1.2 var(--display) }
+.price del { display: block; color: var(--sub); font-size: 14px; margin-top: 6px }
+.controls { grid-column: 2/-1; align-self: end; display: flex; align-items: center; justify-content: space-between }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 48px }
+.stepper button, .remove, .applied button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: background .2s, color .2s }
+.stepper svg { width: 16px; height: 16px }
+.stepper span { min-width: 1.9em; text-align: center; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums }
+.stepper button:disabled { color: #b7b7b7 }
+.remove { color: var(--sub); margin-right: -6px }
+.remove svg { width: 19px; height: 19px }
+
+.summary { background: #f6f6f6; border-radius: 16px; padding: clamp(22px, 2.4vw, 38px) }
+.summary h2, .choices legend { font: 700 clamp(21px, 1.8vw, 26px)/1.2 var(--display); letter-spacing: -.03em }
+.summary > :global(.button) { width: 100%; min-height: 54px; padding-inline: 16px; margin-top: 24px; text-align: center }
+.preview { margin-top: 18px; max-height: 235px; overflow-y: auto; scrollbar-width: thin }
+.preview .item { grid-template-columns: 58px minmax(0, 1fr) auto; grid-template-rows: auto; gap: 12px; align-items: center; padding-block: 12px }
+.preview .photo { border-radius: 6px; background: white }
+.preview img { aspect-ratio: 1; object-fit: contain }
+.preview .name, .preview strong { font-size: 15px }
+.preview .variant { font-size: 13px; margin-top: 3px }
+.promo, .applied { margin: 24px 0; font-size: 14px }
+.promo div, .applied { display: flex; gap: 4px; border-radius: 8px; align-items: center; background: white; border: 1px solid var(--line) }
+.promo div { padding: 4px }
+.promo input { flex: 1; font-size: 16px; padding: 0 10px; height: 40px; border-radius: 5px }
+.promo input::placeholder { font-size: 14px; color: var(--sub) }
+.promo div button { background: var(--tile); font-weight: 650; height: 40px; padding-inline: 14px; border-radius: 5px; transition: background .2s }
+.promo p { font-size: 13px; color: var(--sub); margin-top: 8px }
+.promo p :global(.under) { font-size: inherit; color: var(--ink); font-weight: 650 }
+.promo p[role="alert"] { color: var(--red) }
+.applied { justify-content: space-between; padding: 4px 4px 4px 14px }
+.applied svg { width: 17px }
+.totals { display: grid; gap: 12px; font-size: 15px; font-variant-numeric: tabular-nums }
+.totals > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline }
+.totals > div > :last-child { white-space: nowrap; font-weight: 600 }
+.discount { color: var(--red) }
+.total { border-top: 1px solid #dcdcdc; padding-top: 18px; margin-top: 6px; font: 700 23px/1.2 var(--display); letter-spacing: -.03em }
+.disclaimer { font-size: 13px; color: var(--sub); text-align: center; margin-top: 15px; text-wrap: balance }
+
+.choices { margin: 0; padding: 0; border: 0; min-width: 0 }
+.choices + .choices { margin-top: 34px }
+.choices legend { padding: 0; margin-bottom: 16px }
+.choices label { display: flex; gap: 16px; align-items: center; cursor: pointer; border: 1px solid var(--line); border-radius: var(--round); padding: 21px; transition: border-color .2s }
+.choices label + label { margin-top: 10px }
+.choices label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 .5px }
+.choices input { width: 17px; height: 17px; margin: 0; accent-color: var(--ink); flex: none; cursor: pointer }
+.choices span { flex: 1 }
+.choices b { font-size: 18px }
+.choices small { font-size: 14px; color: var(--sub); margin-top: 4px; display: block }
+.choices strong { font-size: 15px; white-space: nowrap }
+.empty svg { width: 48px; height: 48px; stroke-width: 1.35; margin: 0 auto 26px }
+.receipt { min-height: 65vh; padding: 72px 0; text-align: center; display: flex; flex-direction: column; align-items: center }
+.check { color: white; background: var(--ink); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 22px }
+.check svg { width: 32px; height: 32px }
+.receipt h1:focus { outline: none }
+.receipt p { color: var(--sub); margin-top: 18px; text-wrap: balance }
+.receipt b { color: var(--ink) }
+.receipt :global(.button) { margin: 30px 0 18px }
+
+@media (hover: hover) {
+  .name:hover { text-decoration: underline; text-underline-offset: 3px }
+  .remove:hover, .applied button:hover { color: var(--red); background: #cd27350c }
+  .stepper button:enabled:hover { background: var(--tile) }
+  .promo div button:hover { background: #e7e7e7 }
+  .choices label:hover { border-color: #8d8d8d }
+}
+@media (max-width: 980px) {
+  .layout { gap: 30px; grid-template-columns: minmax(0, 1fr) 316px }
+  .choices label { gap: 12px; padding: 16px }
+  .choices svg { display: none }
+  .item { grid-template-columns: 24% minmax(0,1fr) auto; padding-block: 18px }
+}
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  .page { max-width: 620px }
+  .item { grid-template-columns: 22% minmax(0,1fr) auto }
+  .page h1 { margin-bottom: 24px }
+  .choices svg { display: block }
+  .summary h2, .choices legend { font-size: 21px }
+  .summary > :global(.button) { min-height: 48px; font-size: 16px }
+  .stepper button { width: 38px; height: 38px }
+}
+@media (max-width: 480px) {
+  .choices label { gap: 10px; padding: 15px 12px }
+  .choices svg { display: none }
+  .choices b { font-size: 16px }
+  .choices small { font-size: 13px }
+  .choices strong { font-size: 13px }
+  .item { grid-template-columns: 26% minmax(0,1fr) auto; gap: 8px 12px }
+  .item .name { font-size: 16px }
+  .variant, .price del { font-size: 12px }
+  .stepper span { font-size: 14px; min-width: 1.6em }
+  .stepper button { width: 34px; height: 36px }
+  .summary { border-radius: 12px; padding: 20px 16px }
+  .summary h2 { font-size: 20px }
+  .preview .item { grid-template-columns: 48px minmax(0, 1fr) auto }
+  .preview .name, .preview strong { font-size: 14px }
+  .promo div button { padding-inline: 10px }
+  .totals { font-size: 14px }
+  .total { font-size: 21px }
+  .receipt p { font-size: 14px }
+}

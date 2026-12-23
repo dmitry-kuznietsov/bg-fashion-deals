@@ -1,0 +1,18 @@
+dialog { width: min(528px, 100% - 32px); max-height: 90dvh; border-radius: 14px; border: none; color: var(--ink); padding: 0; overscroll-behavior: contain }
+dialog::backdrop { background: #11141a75 }
+.dialog-content { padding: 29px 32px 32px }
+.dialog-content > .row:first-child { margin-bottom: 18px }
+.dialog-content .icon { margin-right: -10px }
+.dialog-content h2 { font-size: 31px }
+.dialog-content p { margin: 16px 0 0; line-height: 1.65; color: var(--sub) }
+
+@media (max-width: 710px) {
+  .dialog-content { padding: 18px 20px 24px }
+  .dialog-content h2 { font-size: 26px }
+  .dialog-content .row { font-size: 14px }
+  .dialog-content .button { min-width: 0; padding-inline: 18px }
+}
+
+@media (max-width: 370px) {
+  .dialog-content .button { padding-inline: 11px }
+}

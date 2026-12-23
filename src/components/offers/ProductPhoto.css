@@ -1,0 +1,6 @@
+.photo-unavailable {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--tile); color: var(--sub); gap: 10px; text-align: center;
+  font-size: 13px; font-weight: 500; text-wrap: balance; padding-inline: 8px;
+}
+.photo-unavailable svg { width: 26px; height: 26px; stroke-width: 1.4 }

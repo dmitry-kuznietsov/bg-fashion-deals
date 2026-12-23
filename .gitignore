@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+.env
+.env.*
+!.env.example
+.dealhub*/
+*.csv
+!db/examples/*.demo.csv
+*.dump
+/public/price-history.json
+
+dist-portable
+/src/data/catalog.json
+/src/components/brands/logos/
+/src/demo/images/

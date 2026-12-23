@@ -1,0 +1,32 @@
+.actions { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 24px }
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 30px 44px;
+  min-height: 52px;
+  padding-inline: 5px;
+  border: 1px solid #d6d6d6;
+  border-radius: 40px;
+  font: 670 17px var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.stepper button, .stepper output { display: grid; place-items: center }
+.stepper button { width: 100%; border-radius: 50% }
+.stepper button:disabled { color: #b1b1b1 }
+.stepper svg { width: 19px; height: 19px; stroke-width: 2 }
+.actions .add { min-width: 0; min-height: 58px; padding: 10px 12px; font-size: 18px; gap: 10px }
+.add[data-added=true] { background: #245c43 }
+.add:disabled { background: #636363 }
+.feedback {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  font-size: 15px; color: #256048;
+}
+.feedback:not(:empty) { margin-top: 15px }
+.feedback span { display: inline-flex; gap: 6px; align-items: center }
+.feedback svg { width: 18px; height: 18px }
+.feedback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 600 }
+@media (max-width: 970px) {
+  .stepper { grid-template-columns: 38px 26px 38px; min-height: 48px; padding-inline: 2px }
+  .actions { gap: 9px; margin-top: 18px }
+  .actions .add { min-height: 50px; font-size: 16px; gap: 7px }
+  .feedback { font-size: 14px }
+}

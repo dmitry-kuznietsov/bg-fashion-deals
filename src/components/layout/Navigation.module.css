@@ -1,0 +1,8 @@
+.group { display: flex; align-items: center; gap: var(--nav-gap) }
+.group:empty { display: none }
+.group::before { content: ''; width: 1px; height: 16px; background: currentColor; opacity: .24 }
+:global(.overlay) .group::before { opacity: .55 }
+.group > * { padding-bottom: 1px; white-space: nowrap; text-align: center; text-underline-offset: 6px; text-decoration-thickness: 2px }
+.group > [data-active=true] { text-decoration-line: underline }
+.sale { color: var(--red); --nav-bg: var(--red); --nav-fg: white }
+:global(.overlay) .sale { color: inherit }

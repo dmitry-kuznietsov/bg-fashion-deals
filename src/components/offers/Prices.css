@@ -1,0 +1,20 @@
+.discount { display: inline-flex; justify-content: center; align-items: center; background: var(--tile); border-radius: 5px; font: 700 17px var(--display); padding: 5px 12px }
+.prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 11px; white-space: nowrap }
+.prices strong { font-size: 20px; letter-spacing: -.035em; line-height: 1.25 }
+.prices .reference { color: var(--sub) }
+
+@media (max-width: 1150px) {
+  .prices { gap: 4px 8px }
+}
+
+@media (max-width: 940px) {
+  .prices strong { font-size: 17px }
+  .prices .reference { font-size: 13px }
+}
+
+@media (max-width: 710px) {
+  .prices { gap: 3px 7px }
+  .prices strong { font-size: 15px }
+  .prices .reference { font-size: 12.5px }
+  .discount { font-size: 14px; padding: 4px 10px }
+}

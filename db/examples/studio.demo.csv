@@ -1,0 +1,5 @@
+external_id,brand,model,category,gender,color,image,price,old_price,currency,sizes,sold_out
+sample-1,DP Line 01,Pilot 07,sunglasses,unisex,silver,081,58.99,100,EUR,one,
+sample-2,DP Line 01,Drift 02,shoes,unisex,cream,001,76,140,EUR,38|40|42|43,36|39|41
+sample-3,DP Line 02,Linea Canvas,shoes,women,sand,009,54,90,EUR,,37|38|39|40|41
+sample-4,DP Line 02,Ciel Trench,jackets,women,sand,011,110,220,EUR,S|M|L,XS|XL

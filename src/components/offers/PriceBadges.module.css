@@ -1,0 +1,7 @@
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; font: 660 13px/1.2 var(--display) }
+.badges span { padding: 5px 9px; border-radius: 6px; background: #e8f4ec; color: #15583b }
+.badges .best { color: #aa1928; background: #ffebed }
+@media (max-width: 710px) {
+  .badges { font-size: 11px; gap: 4px; margin-top: 8px }
+  .badges span { padding: 4px 7px }
+}
